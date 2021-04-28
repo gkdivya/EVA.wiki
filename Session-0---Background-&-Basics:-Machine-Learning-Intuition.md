@@ -2,6 +2,12 @@
 
 We don't need a lot of color to process or visualize color. Neural networks are color blind, colors are not important for object recognition or object detection, as colors don't tell a lot of information. It's mostly edges, gradients, curves and features that play a key role in identifying the objects.
 
+Images are normally represented with three channel RGB, however we can also have a image represented with a fourth channel i.e alpha channel or depth channel:
+* Alpha channel talks about what is the transparency of the pixel on top of which it is. Alpha channel determines how transparent the pixel should be.
+for instance consider this red pixel [255, 0, 0 , 0.5], the fourth channel (alpha channel) indicates the transparency level (i.e 50% transparency in this case) 
+
+* Depth channel, is specified as RGBD, where d indicates depth of an image i.e each pixel relates to a distance between the image plane and the corresponding object in rgb image
+
 ### Receptive Field
 
 
