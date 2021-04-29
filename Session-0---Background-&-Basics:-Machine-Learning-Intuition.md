@@ -10,6 +10,7 @@ for instance consider this red pixel [255, 0, 0 , 0.5], the fourth channel (alph
 
 ### Receptive Field
 
+Receptive field is the field of view that would be covered in a image.
 
 
 ### Important Links:
