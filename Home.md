@@ -1,8 +1,11 @@
 Welcome to the EVA comprehensive knowledge bank! !<br/>
 All important summaries of the lectures are maintained in this Wiki!
 
-http://www.arxiv-sanity.com/ - For Computer vision papers.
 
-https://paperswithcode.com/ - For research papers with Code.
+### Resources
 
-Neural networks are color blind. Color is not an important factor for object detection. Feature is not a channel.Kernel is not visible.Kernels are always in odd numbers. RGB- we don't see colors. RYB - we see color sensitivity.
+[Computer vision papers](http://www.arxiv-sanity.com/)
+
+[Research papers with Code](https://paperswithcode.com/)
+
+[CS231n Winter 2016](https://www.youtube.com/watch?v=NfnWJUyUJYU&list=PLkt2uSq6rBVctENoVBg1TpCC7OQi31AlC)
