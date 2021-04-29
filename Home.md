@@ -4,6 +4,8 @@ All important summaries of the lectures are maintained in this Wiki!
 
 ### Curated Resources for Vision:
 
+***
+
 [Computer vision papers](http://www.arxiv-sanity.com/)
 
 [Research papers with Code](https://paperswithcode.com/)
