@@ -1,6 +1,7 @@
 #### Colors don't play a signification role
 
 We don't need a lot of color to process or visualize color. Neural networks are color blind, colors are not important for object recognition or object detection, as colors don't tell a lot of information. It's mostly edges, gradients, curves and features that play a key role in identifying the objects.
+Feature is not a channel. Kernel is not visible. Kernels are always in odd numbers. RGB- we don't see colors. RYB - we see color sensitivity.
 
 Images are normally represented with three channel RGB, however we can also have a image represented with a fourth channel i.e alpha channel or depth channel:
 * Alpha channel [RGBA] talks about what is the transparency of the pixel on top of which it is. Alpha channel determines how transparent the pixel should be.
