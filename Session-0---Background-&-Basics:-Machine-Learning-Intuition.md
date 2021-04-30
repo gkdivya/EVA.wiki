@@ -13,8 +13,12 @@ for instance consider this red pixel [255, 0, 0 , 0.5], the fourth channel (alph
 
 Receptive field is the field of view that would be covered in a image, i.e how much of the pixel in the first image a pixel has seen. If we convolve on 7x7 image 3 times we get 1x1, so the final layer's or channel's pixel would have seen every pixel in the first image. So the receptive field is basically how much area we can see, in the above case the receptive field is 7x7 
 
+### Filters
+[Image Filter Playground](https://setosa.io/ev/image-kernels/) can be explored to understand how filters can be used to extract features from images
 
 ### Important Links:
 
 [Convolution Playground](http://scs.ryerson.ca/~aharley/vis/conv/flat.html) <br/>
 [Neural Networks](https://youtu.be/aircAruvnKk)
+
+
