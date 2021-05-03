@@ -24,11 +24,18 @@ Receptive field don't explode it increases slowing, that's the reason we add lay
 ### Filters
 [Image Filter Playground](https://setosa.io/ev/image-kernels/) can be explored to understand how filters can be used to extract features from images
 
+### Max Pooling
+
+Max Pooling is added to reduce the number of layers. We rarely (rather never) use MaxPooling with 3x3, but rather use 2x2. 
+
+Maxpooling adds invariance (like shift invariance, rotational invariance , scale invariance etc...), invariance basically means not dependent on the variness of the input coming in i.e even if the data changes a bit we get the same results.
+
 ### Few things to note:
 * Feature is not a channel. 
 * Kernel is not visible. 
 * Kernels are mostly in odd numbers.
 * kernel can be thought of as a function along with the activation function, it is a set of 9 numbers which we use to multiply the neuron and create new kind of neurons after activating them. Kernels have nothing to do with neurons, when we turn the computer off all the channels are going to be destroyed, but the kernels are going to be saved on the computer. Kernel is the weight we are going to train and get better feature detector out of the channels
+* Number of channels depends on the number of features we would like to extract
 * RGB- we don't see colors. RYB - we see color sensitivity.
 * Neuron is a pixel and channel is a collection of all the pixels when our kernel works (convolves) on a particular image and its creates a new channel and let say the size of the channel is 7x7 channel then we have 49 neurons or pixels. This channels is the input to next kernel, the kernel is going to process that and make new neurons (or set of channels)
 * A layer is a combination of channels, in a layer we can have many channels. If we had 14 kernels, 14 kernels are going to give 14 channels, the set of these 14 channels is called a layer.
@@ -37,6 +44,7 @@ Receptive field don't explode it increases slowing, that's the reason we add lay
 * For images which are of size between 224 and uptill 400, we find that nearly all the edges and gradients can be identified under a receptive field of 11x11
 * Never ever decide to initialize any values to zero's, for eg: when we add padding, we don't initialize the padded block with zero, rather we will use the same number as neighboring pixel (expand the pixel to next position) or average of the pixels which are there in the image. So that network is not biased with human decisions.
 * While deploying the model, never scale the dataset down or up always use the image as is, whenever we scale the dataset its going to use something called bilinear interpolation and its going to mess up the statistics of the dataset.
+* Max pooling should be done as far away from the output
 
 
 ### Important Links:
