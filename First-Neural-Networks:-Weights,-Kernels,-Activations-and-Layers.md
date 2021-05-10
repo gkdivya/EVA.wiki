@@ -1,4 +1,14 @@
+### Max Pooling
 
+- We don't use max-pooling without convolving twice or more. Max-Pooling is used to reduce the size of the channel and its always best practice to use max-pooling once most of the work is done, i.e. when we have edges and gradients have been created. 
+- We also don't add max-pooling towards the output, it should be at least away from 2 or 3 convolution layers from output
+- We will always not consider the last rows and columns in an odd resolution channel while performing max-pooling i.e if we have 7x7 when we perform max pooling the channel would be of size 3x3 we will ignore the last column.
+
+### Few things to remember:
+- We mostly use 3x3 kernel, one of the core reason was axis of symmetry, if we use 4x4 we don't get finite details as we have in 3x3.
+The alternative way to get 4x4 behavior is we can combine 3x3 with another 3x3 which can then become 5x5, we can then delete (replace last column with zero) to become a 4x4
+- We don't want to loose the size of the channel by the virtue of convolution, so we add padding to have the size atleast of some specific size
+- Generally in last layer we like to have a size of 7x7 and its pretty consistent nearly in all the neural network architecture we have.
 
 
 
