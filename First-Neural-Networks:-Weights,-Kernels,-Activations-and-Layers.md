@@ -1,6 +1,6 @@
 ### Max Pooling
 
-- We don't use max-pooling without convolving twice or more. Max-Pooling is used to reduce the size of the channel and its always best practice to use max-pooling once most of the work is done, i.e. when we have edges and gradients have been created. 
+- If we want our Neural Network to be as small as possible we add max-pooling as early as possible. However, having said that, we don't use max-pooling without convolving twice or more. Max-Pooling is used to reduce the size of the channel and its always best practice to use max-pooling once most of the work is done, i.e. when we have edges and gradients have been created. 
 - We also don't add max-pooling towards the output, it should be at least away from 2 or 3 convolution layers from output
 - We will always not consider the last rows and columns in an odd resolution channel while performing max-pooling i.e if we have 7x7 when we perform max pooling the channel would be of size 3x3 we will ignore the last column.
 
