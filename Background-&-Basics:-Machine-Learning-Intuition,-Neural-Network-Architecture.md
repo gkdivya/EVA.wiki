@@ -26,7 +26,7 @@ Receptive field don't explode it increases slowing, that's the reason we add lay
 
 ### Max Pooling
 
-Max Pooling is added to reduce the number of layers. We rarely (rather never) use MaxPooling with 3x3, but rather use 2x2. 
+Max Pooling is added to reduce the number of layers and reduces the channel size which allows us to reduce overall memory in the RAM. We rarely (rather never) use MaxPooling with 3x3, but rather use 2x2. 
 
 Maxpooling adds invariance (like shift invariance, rotational invariance , scale invariance etc...), invariance basically means not dependent on the variness of the input coming in i.e even if the data changes a bit we get the same results.
 
