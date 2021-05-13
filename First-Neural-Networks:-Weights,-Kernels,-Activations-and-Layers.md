@@ -16,10 +16,29 @@ If we use stride 2, either the pixels are covering once, twice or thrice there i
 Having said that, they are useful if we have a resource constraint hardware and the problem at hand is not complicated, in that case we can reduce the size of the channel and ensure memory is not used a lot.
 
 
-When we convolve with the standard way (stride of 1), we cover most of the pixels 9 times. Its always good to cover as many number of pixels during convolution
-|Image size  | Image size With Padding | Number of pixels covered 9 times | Percentage coverage|
-| ------------- | ------------- | -------------| -------------|
-|5x5|7x7|1x1|11% (1x1/5/5)|
+When we convolve with the standard way (stride of 1), we cover most of the pixels 9 times. Its always good to cover as many number of pixels during convolution.
+
+### ANT-MAN (1x1 convolution)
+
+- 1x1 is computation less expensive. 
+- 1x1 is not even a proper convolution, as we can, instead of convolving each pixel separately, multiply the whole channel with just 1 number
+- 1x1 is merging the pre-existing feature extractors, creating new ones, keeping in mind that those features are found together (like edges/gradients which make up an eye)
+- 1x1 is performing a weighted sum of the channels, so it can so happen that it decides not to pick a particular feature that defines the background and not a part of the object. This is helpful as this acts like filtering.
+
+### Activation Function
+
+In case of NN the portion which accumulates the data is called a neuron, the activation on top of it is called activated neuron. Activation adds non linearity and decides what information to pass. Non linearity basically means, for any input coming in, there is not a one function that can describes that, its not a simple linear relationship.
+
+If we don't use activation function
+- Its not possible to use backpropagation (gradient descent) to train the model—the derivative of the function is a constant and has no relation to the input, X. So it’s not possible to go back and understand which weights in the input neurons can provide a better prediction.
+
+- All layers of the neural network collapse into one—with linear activation functions, no matter how many layers in the neural network, the last layer will be a linear function of the first layer (because a linear combination of linear functions is still a linear function). So a linear activation function turns the neural network into just one layer.
+
+Below are few activation functions:
+- sigmoid causes vanishing gradient problem (all gradients of the weight becomes zero)
+- tanh - also causes same vanishing gradient problem
+- ReLu - only positive values are passed through (computationally less expensive)
+- leaky ReLu
 
 ### Few things to remember:
 - We mostly use 3x3 kernel, one of the core reason was axis of symmetry, if we use 4x4 we don't get finite details as we have in 3x3.
