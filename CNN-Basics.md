@@ -56,6 +56,10 @@ Negative Log Loss
 * Position of Transition Layer,
   - Its used right after the block when a block has finished the work of making edges&gradient ,  textures and patterns, part of objects have been made  
 
+* Global Average Pooling
+  - GAP would be sum of all pixels / divided by average
+  - We convert 2d to 1d using GAP at the point where we think all the features are extracted and each of the channels representing a object or a big chunk of an object which when combined can talk about a particular object.
+
 * DropOut
   - drop out is a kind of regularization (i.e the network will be able to work with the unseen images i.e images which it has never been trained on)
   - we will be using this after every layer
