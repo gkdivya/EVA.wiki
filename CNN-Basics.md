@@ -4,7 +4,11 @@ Below are important concepts while designing CNN:
 In general we design layers at least to map the receptive field of the image. But modern networks go further deep and go beyond receptive field to capture more information about the images. 
 
 * MaxPooling:
-
+> - we use it when we want to reduce the channel dimensions i.e if we want to make the channel smaller
+> - we should not be using them close to each other we need to have some seperation
+> - they should be used when a block has finished the work i.e edges&gradient, textures and patterns, part of objects have been made (normally, it would be at 11x11 and for small images it would be 7x7)
+> - they should be as far as possible from the last layer.
+> - nn.Maxpool2d()
 
 * 1x1 Convolutions:
 
@@ -16,18 +20,63 @@ In general we design layers at least to map the receptive field of the image. Bu
 
 
 * SoftMax,
+> - Softmax is not probability, its just the scaled up number from the numbers which are predicted by the neural network.
+> - We should always look at the numbers that are sent to the softmax i.e the amplitude of the values going to softmax and not the softmax output
+
+Negative Log Loss
+> - Negative Log Loss is negative log of softmax value of the correct class. By this softmax is forced to make sure one class has a highest value.
+
 * Learning Rate,
+> - small learning rate the loss is going to drop very slowly and takes lot of time to converge (0.001)
+> - if its too high it never converges
+> - so we should be choosing optimal learning rate
+> - we will use SGD learning rate of 0.01 and momentum
+
 * Kernels and how do we decide the number of kernels?
+- We mostly use 3x3 kernel, one of the core reason was axis of symmetry, if we use 4x4 we don't get finite details as we have in 3x3. The alternative way to get 4x4 behavior is we can combine 3x3 with another 3x3 which can then become 5x5, we can then delete (replace last column with zero) to become a 4x4
+- The kernels that we use for convolution have no relation with the channels that we have in the input image, but these kernels have a relation on the number of channels that we would have in the output image
+- Most of the time we double the number of channels in every convolution (i.e 32 -> 64 -> 128 -> 256 -> 512) and mostly 2^n kind of number is followed because its much optimized and GPU's can handle this number much better.
+
 * Batch Normalization,
+> - they are really great!
+> - it helps make all the features prominent and speak boldly, so that the next kernel can look at the feature and find easily.
+> - it going to make sure irrespective of background, feature quality and amplitude of the feature colors, it would gives similar output doesn't matter what. 
+> - used after every layer
+> - its should never be used before last layer.
+> - nn.BatchNorm2d()
+
+
 * Image Normalization,
 * Position of MaxPooling,
+
 * Concept of Transition Layers,
+> Transition layer is 1x1 and max pooling together
+
 * Position of Transition Layer,
+> Its used right after the block when a block has finished the work of making edges&gradient ,  textures and patterns, part of objects have been made  
+
 * DropOut
+> - drop out is a kind of regularization (i.e the network will be able to work with the unseen images i.e images which it has never been trained on)
+> - we will be using this after every layer
+> - we are always going to be using drop out with small values, like 5% or 6%. 20% or more will not be helpful.
+> - its should never be used before last layer (we don't use anything (maxpool, batchnorm etc) before the last layer)
+> - nn.Dropout2d()
 
 * When do we introduce DropOut, or when do we know we have some overfitting
+> - we should not be adding drop out till we see a need for it, we add drop out when we have exhausted all the possibilities of making our test accuracy closer to training accuracy i.e when we see training accuracy at high number and test accuracy at a lower number, that is when we need to introduce drop out to reduce the gap, in this process its okay for dropout to reduce the training accuracy so as to reduce the gap and get it closer to test accuracy.
+
 * The distance of MaxPooling from Prediction,
+> - Max pooling should never be used before last layer.
+
 * The distance of Batch Normalization from Prediction,
+> - Batch normalization should never be used before last layer.
+
 * When do we stop convolutions and go ahead with a larger kernel or some other alternative (which we have not yet covered)
+
 * How do we know our network is not going well, comparatively, very early
+> - if the neural network is not going good for the first 5 epoch then it indicates that the network is not going well, we should not assume it going to magically pickup
+
 * Batch Size, and effects of batch size
+> - batch size is of less benefit as it does not give any significant improvement in the validation accuracy by increasing the batch size.
+> - the only effect is on the training speed, if we can fill the gpu upto the brim then the network will be able to learn faster as it will be able to process more images
+> - normally used with data loader.
