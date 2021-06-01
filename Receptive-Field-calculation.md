@@ -16,5 +16,3 @@ rout = rin + (k-1) * jin
 | Convolution | 8   | 16       | 16               | 0       | 3      | 1      | 6    | 2   | 2    | 60  | 124  | 1024             | 2304    |
 | Convolution | 6   | 16       | 16               | 0       | 3      | 1      | 4    | 2   | 2    | 124 | 252  | 576              | 2304    |
 
-
-[RF Calculator](5_CodingDrillDown/ReceptiveField_Calculator.xlsx)
